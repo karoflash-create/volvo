@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Välkommen till Volvo Bilförsäljning - Vi erbjuder moderna och säkra Volvo-bilar">
+    <title>Volvo Bilförsäljning - Startsida</title>
+    <style>
+        /* Global styling och reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: linear-gradient(to bottom, #f8f9fa 0%, #e9ecef 100%);
+        }
+
+        /* Header och navigation */
+        header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            letter-spacing: 3px;
+            background: linear-gradient(45deg, #3498db, #2ecc71);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-weight: 500;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: #3498db;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #3498db, #2ecc71);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="2" fill="white" opacity="0.1"/></svg>');
+            animation: float 20s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-100px); }
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 1.2rem 3rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 8px 20px rgba(245, 87, 108, 0.4);
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(245, 87, 108, 0.5);
+        }
+
+        /* Container för innehåll */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Sektion om företaget */
+        .about-section {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            padding: 5rem 2rem;
+            margin: 3rem 0;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        }
+
+        .about-section h2 {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        /* Bilmodeller - grid layout */
+        .models-section {
+            padding: 5rem 0;
+        }
+
+        .models-section h2 {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .models-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .model-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+
+        .model-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(102, 126, 234, 0.3);
+        }
+
+        /* BILDCONTAINER - Här lägger du dina bilder */
+        .model-image {
+            width: 100%;
+            height: 280px;
+            overflow: hidden;
+            position: relative;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        /* BILDSTIL - Denna klass används för bilderna */
+        .model-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Gör att bilden fyller området snyggt */
+            transition: transform 0.4s;
+        }
+
+        .model-card:hover .model-image img {
+            transform: scale(1.1); /* Zoom-effekt vid hover */
+        }
+
+        /* Placeholder om ingen bild finns */
+        .model-image-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .model-info {
+            padding: 2rem;
+        }
+
+        .model-info h3 {
+            font-size: 2rem;
+            margin-bottom: 0.8rem;
+            color: #2c3e50;
+        }
+
+        .model-info p {
+            margin-bottom: 1rem;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .model-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+        }
+
+        .learn-more {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.9rem 2rem;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .learn-more:hover {
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* Funktioner sektion */
+        .features-section {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            padding: 5rem 2rem;
+            margin: 3rem 0;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        }
+
+        .features-section h2 {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+            margin-top: 2rem;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 2.5rem;
+            background: white;
+            border-radius: 15px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 4rem 2rem;
+            margin-top: 5rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.4rem;
+            color: #3498db;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.8rem;
+            color: #bdc3c7;
+        }
+
+        .footer-section a {
+            color: #3498db;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #2ecc71;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid #34495e;
+            color: #95a5a6;
+        }
+
+        /* Responsiv design för mobila enheter */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .models-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-section h2,
+            .models-section h2,
+            .features-section h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header med navigation -->
+    <header>
+        <nav>
+            <div class="logo">VOLVO</div>
+            <ul>
+                <li><a href="#hem">Hem</a></li>
+                <li><a href="#modeller">Modeller</a></li>
+                <li><a href="#om-oss">Om Oss</a></li>
+                <li><a href="#kontakt">Kontakt</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero sektion -->
+    <section class="hero" id="hem">
+        <h1>Välkommen till Volvo Bilförsäljning</h1>
+        <p>Skandinavisk design möter världsledande säkerhet</p>
+        <a href="#modeller" class="cta-button">Utforska Våra Bilar</a>
+    </section>
+
+    <!-- Om företaget -->
+    <section class="about-section" id="om-oss">
+        <div class="container">
+            <h2>Om Volvo Bilförsäljning</h2>
+            <div class="about-content">
+                <p>
+                    Vi är stolta att kunna erbjuda Volvos fantastiska bilmodeller. Volvo har i över 95 år 
+                    varit synonymt med säkerhet, kvalitet och skandinavisk design. Vårt företag är dedikerat 
+                    till att hjälpa dig hitta den perfekta bilen som passar dina behov och livsstil.
+                </p>
+                <p>
+                    Med vår expertis och passion för Volvo-bilar garanterar vi en personlig och professionell 
+                    service från första kontakt till långsiktig eftermarknad.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bilmodeller sektion -->
+    <section class="models-section" id="modeller">
+        <div class="container">
+            <h2>Våra Modeller</h2>
+            <div class="models-grid">
+                <!-- Volvo XC90 -->
+                <div class="model-card">
+                    <div class="model-image">
+                        <!-- LÄGG TILL DIN BILD HÄR: 
+                             Ersätt src="din-bild.jpg" med sökvägen till din bild
+                             Exempel: src="images/volvo-xc90.jpg" -->
+                        <img src="xc90-fuel-overview-og.jpg" alt="Volvo XC90" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="model-image-placeholder" style="display: none;">🚙</div>
+                    </div>
+                    <div class="model-info">
+                        <h3>Volvo XC90</h3>
+                        <p>Vår flaggskepps-SUV med sju säten, perfekt för familjen som värdesätter komfort och säkerhet.</p>
+                        <p class="model-price">Från 849 000 kr</p>
+                        <a href="#" class="learn-more">Läs mer</a>
+                    </div>
+                </div>
+
+                <!-- Volvo XC60 -->
+                <div class="model-card">
+                    <div class="model-image">
+                        <!-- LÄGG TILL DIN BILD HÄR -->
+                        <img src="Volvo_XC60_PHEV.jpg" alt="Volvo XC60" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="model-image-placeholder" style="display: none;">🚗</div>
+                    </div>
+                    <div class="model-info">
+                        <h3>Volvo XC60</h3>
+                        <p>Den kompakta SUV:en som kombinerar sportighet med elegant skandinavisk design.</p>
+                        <p class="model-price">Från 619 000 kr</p>
+                        <a href="#" class="learn-more">Läs mer</a>
+                    </div>
+                </div>
+
+                <!-- Volvo XC40 -->
+                <div class="model-card">
+                    <div class="model-image">
+                        <!-- LÄGG TILL DIN BILD HÄR -->
+                        <img src="volvo-xc40.jpg" alt="Volvo XC40" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="model-image-placeholder" style="display: none;">🚘</div>
+                    </div>
+                    <div class="model-info">
+                        <h3>Volvo XC40</h3>
+                        <p>Den urbana SUV:en för moderna livsstilar - smidig i staden, kraftfull på landet.</p>
+                        <p class="model-price">Från 479 000 kr</p>
+                        <a href="#" class="learn-more">Läs mer</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Funktioner och fördelar -->
+    <section class="features-section">
+        <div class="container">
+            <h2>Varför Välja Volvo?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Världsledande Säkerhet</h3>
+                    <p>Volvo har alltid satt säkerhet först med innovativa system som skyddar dig och din familj.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌱</div>
+                    <h3>Miljövänlig</h3>
+                    <p>Elektrifierade drivlinor och hållbar produktion för en grönare framtid.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">✨</div>
+                    <h3>Skandinavisk Design</h3>
+                    <p>Elegant minimalism och funktionalitet i perfekt harmoni.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚙️</div>
+                    <h3>Avancerad Teknologi</h3>
+                    <p>Senaste tekniken för körning, konnektivitet och komfort.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="kontakt">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Kontakt</h3>
+                <ul>
+                    <li>📞 Tel: 010-123 45 67</li>
+                    <li>✉️ info@volvobilförsäljning.se</li>
+                    <li>📍 Storgatan 1, 123 45 Stockholm</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Öppettider</h3>
+                <ul>
+                    <li>Måndag - Fredag: 09:00 - 18:00</li>
+                    <li>Lördag: 10:00 - 15:00</li>
+                    <li>Söndag: Stängt</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Länkar</h3>
+                <ul>
+                    <li><a href="#">Integritetspolicy</a></li>
+                    <li><a href="#">Villkor</a></li>
+                    <li><a href="#">Cookie-policy</a></li>
+                    <li><a href="#">Karriär</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Följ Oss</h3>
+                <ul>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">LinkedIn</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Volvo Bilförsäljning. Alla rättigheter förbehållna.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling för navigationslänkar
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Enkel interaktivitet för modellkorten
+        const modelCards = document.querySelectorAll('.model-card');
+        modelCards.forEach(card => {
+            card.addEventListener('click', function() {
+                const modelName = this.querySelector('h3').textContent;
+                console.log('Användaren är intresserad av: ' + modelName);
+            });
+        });
+
+        // Animation vid scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observera alla kort
+        document.querySelectorAll('.model-card, .feature-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'all 0.6s ease-out';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
